@@ -203,7 +203,7 @@ class SyncResolveContext(BaseResolveContext):
 
         :return: dict with resolved kwargs.
         """
-        if getattr(executed_func, "dep_graph", False):
+        if inspect.getattr_static(executed_func, "dep_graph", False):
             ctx = SyncResolveContext(executed_func, self.main_graph, initial_cache)
             self.sub_contexts.append(ctx)
             sub_result = ctx.resolve_kwargs()
@@ -331,7 +331,7 @@ class AsyncResolveContext(BaseResolveContext):
         :param initial_cache: cache to build a context if graph was passed.
         :return: dict with resolved kwargs.
         """
-        if getattr(executed_func, "dep_graph", False):
+        if inspect.getattr_static(executed_func, "dep_graph", False):
             ctx = AsyncResolveContext(executed_func, self.main_graph, initial_cache)  # type: ignore
             self.sub_contexts.append(ctx)
             sub_result = await ctx.resolve_kwargs()
