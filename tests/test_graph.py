@@ -389,6 +389,7 @@ def test_class_based_dependencies() -> None:
     assert info == "tval"
 
 
+@pytest.mark.filterwarnings("error:the .* signature of a?throw:DeprecationWarning")
 def test_exception_generators() -> None:
     errors_found = 0
 
@@ -409,6 +410,7 @@ def test_exception_generators() -> None:
 
 
 @pytest.mark.anyio
+@pytest.mark.filterwarnings("error:the .* signature of a?throw:DeprecationWarning")
 async def test_async_exception_generators() -> None:
     errors_found = 0
 
@@ -430,6 +432,7 @@ async def test_async_exception_generators() -> None:
 
 
 @pytest.mark.anyio
+@pytest.mark.filterwarnings("error:the .* signature of a?throw:DeprecationWarning")
 async def test_async_exception_generators_multiple() -> None:
     errors_found = 0
 
