@@ -166,6 +166,7 @@ class SyncResolveContext(BaseResolveContext):
         :param args: exception info if any.
         """
         exception_found = False
+        traceback = args[2] if len(args) > 2 else None
         if self.propagate_excs and len(args) > 1 and args[1] is not None:
             exception_found = True
         for ctx in self.sub_contexts:
@@ -174,7 +175,7 @@ class SyncResolveContext(BaseResolveContext):
             if inspect.isgenerator(dep):
                 if exception_found:
                     try:
-                        dep.throw(*args)
+                        dep.throw(args[1].with_traceback(traceback))
                     except StopIteration:
                         continue
                     except BaseException as exc:
@@ -274,6 +275,7 @@ class AsyncResolveContext(BaseResolveContext):
         :param args: exception info if any.
         """
         exception_found = False
+        traceback = args[2] if len(args) > 2 else None
         if self.propagate_excs and len(args) > 1 and args[1] is not None:
             exception_found = True
         for ctx in self.sub_contexts:
@@ -282,7 +284,7 @@ class AsyncResolveContext(BaseResolveContext):
             if inspect.isgenerator(dep):
                 if exception_found:
                     try:
-                        dep.throw(*args)
+                        dep.throw(args[1].with_traceback(traceback))
                     except StopIteration:
                         continue
                     except BaseException as exc:
@@ -298,7 +300,7 @@ class AsyncResolveContext(BaseResolveContext):
             elif inspect.isasyncgen(dep):
                 if exception_found:
                     try:
-                        await dep.athrow(*args)
+                        await dep.athrow(args[1].with_traceback(traceback))
                     except StopAsyncIteration:
                         continue
                     except BaseException as exc:
